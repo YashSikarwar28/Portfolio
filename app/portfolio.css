@@ -202,11 +202,11 @@ html:not(.dark) .folio button svg:first-child,
   gap: 34px 20px;
   padding-bottom: 10px;
 }
-.folio article {
+.folio .work-grid article {
   display: flex;
   flex-direction: column;
 }
-.folio article img {
+.folio .work-grid article img {
   width: 100%;
   height: auto;
   aspect-ratio: 2.05;
@@ -215,17 +215,17 @@ html:not(.dark) .folio button svg:first-child,
   border: 1px solid var(--line);
   margin-bottom: 10px;
 }
-.folio article h3 {
+.folio .work-grid article h3 {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
-.folio article p,
+.folio .work-grid article p,
 .folio .college p {
   font-size: 14px;
   color: var(--muted);
 }
-.folio article p {
+.folio .work-grid article p {
   margin: 4px 0 13px;
   flex: 1;
 }
@@ -295,23 +295,23 @@ html:not(.dark) .folio button svg:first-child,
   border-radius: 4px;
   background: white;
 }
-.folio footer {
+.folio .column > footer {
   margin: 10px calc(-1 * var(--pad)) 0;
   border-top: 1px dashed var(--line);
   padding: 36px 14px 0;
   text-align: center;
   font-size: 14px;
 }
-.folio footer p {
+.folio .column > footer p {
   font-size: 13px;
   color: var(--muted);
   margin: 8px 0 18px;
 }
-.folio footer .pills {
+.folio .column > footer .pills {
   justify-content: center;
   font-variant-numeric: tabular-nums;
 }
-.folio footer:after {
+.folio .column > footer:after {
   content: "";
   display: block;
   height: 90px;
