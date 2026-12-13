@@ -30,6 +30,12 @@ import { Index, ThemeSwitch, SiteFooter } from "./components/PortfolioControls";
 
 const certificates = [
   {
+    issuer: "Oracle",
+    name: "Agentic AI Certified Foundations Associate",
+    domain: "oracle.com",
+    url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=45AF90D4BFCB0E31D279F67CA66C1D5B438A10DBC13DA32C08F3E810424070D6",
+  },
+  {
     issuer: "McKinsey.org",
     name: "McKinsey.org Forward Program",
     domain: "mckinsey.com",
@@ -252,7 +258,12 @@ export default function Home() {
               rel="noopener noreferrer"
             >
               <span className="issuer-logo" aria-hidden="true">
-                {c.domain ? (
+                {c.domain === "oracle.com" ? (
+                  <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="3" y="10" width="34" height="20" rx="10"
+                      fill="none" stroke="#C74634" strokeWidth="5" />
+                  </svg>
+                ) : c.domain ? (
                   <Image
                     src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
                     alt=""
