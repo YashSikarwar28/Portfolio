@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ProjectGrid from "./components/ProjectGrid";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -29,7 +30,7 @@ import {
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { TbApi, TbBrain } from "react-icons/tb";
-import { projects, getProjectUrl } from "@/lib/project-data";
+import { projects } from "@/lib/project-data";
 import { tools } from "@/lib/tools";
 import {
   Index,
@@ -38,12 +39,6 @@ import {
   SiteFooter,
 } from "./components/PortfolioControls";
 
-const highlights: Record<string, string[]> = {
-  LucidDocs: ["Next.js", "LangChain", "Gemini"],
-  VidTube: ["React", "Tailwind CSS", "REST APIs"],
-  BookHeaven: ["React", "Node.js", "MongoDB"],
-  RoadWatch: ["Python", "Streamlit", "GeoPandas"],
-};
 const certificates: { name: string; url?: string }[] = [
   { name: "Full-Stack Web Development" },
   { name: "Data Structures and Algorithms" },
@@ -53,7 +48,7 @@ const certificates: { name: string; url?: string }[] = [
 const github = "https://github.com/YashSikarwar28";
 export default function Home() {
   return (
-    <div className="folio">
+    <>
       <div className="meadow">
         <Image
           src="/meadow.webp"
@@ -87,14 +82,19 @@ export default function Home() {
           <h2>About</h2>
           <ul>
             <li>
-              I’m a computer science undergraduate and full-stack developer.
+              I’m a computer science undergraduate at Sathyabama in Chennai. I
+              enjoy figuring out how things work, from the interface you see to
+              the API behind it.
             </li>
             <li>
-              I build web apps with React, Next.js, Node.js, MongoDB and
-              PostgreSQL.
+              I build full-stack apps with React, Next.js and Node.js, using
+              MongoDB or PostgreSQL for storage. My projects range from a video
+              platform to an online bookstore.
             </li>
             <li>
-              I’m exploring generative AI and contributing to open source.
+              I’m exploring generative AI through LucidDocs, where you can ask
+              questions about PDFs. I also contribute to open source and
+              practice data structures and algorithms.
             </li>
           </ul>
         </section>
@@ -126,54 +126,7 @@ export default function Home() {
               {String(projects.length).padStart(2, "0")} projects
             </Link>
           </h2>
-          <div className="work-grid">
-            {projects.map((p) => (
-              <article key={p.id}>
-                <Link href={getProjectUrl(p)}>
-                  <Image
-                    src={p.image}
-                    width={615}
-                    height={300}
-                    sizes="(max-width: 640px) 95vw, 305px"
-                    alt=""
-                  />
-                  <h3>{p.title}</h3>
-                </Link>
-                <p>{p.description}</p>
-                <div className="tags">
-                  {(highlights[p.title] ?? p.techStack.slice(0, 3)).map(
-                    (tag) => (
-                      <span key={tag}>{tag}</span>
-                    ),
-                  )}
-                </div>
-                <div className="pills">
-                  {p.links.github && (
-                    <a
-                      aria-label={p.title + " GitHub"}
-                      href={p.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github />
-                      GitHub
-                    </a>
-                  )}
-                  {p.links.visit && (
-                    <a
-                      aria-label={p.title + " Live"}
-                      href={p.links.visit}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ArrowUpRight />
-                      Live
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectGrid />
         </section>
         <section id="github">
           <h2>
@@ -327,6 +280,6 @@ export default function Home() {
         </section>
         <SiteFooter />
       </div>
-    </div>
+    </>
   );
 }

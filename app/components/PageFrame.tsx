@@ -5,7 +5,17 @@ import Footer from "./footer";
 
 export default function PageFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  if (path === "/") return <main>{children}</main>;
+  if (path === "/" || path === "/projects" || path.startsWith("/projects/"))
+    return (
+      <main className="folio">
+        <div className="sky" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        {children}
+      </main>
+    );
   return (
     <>
       <Sidebar />
