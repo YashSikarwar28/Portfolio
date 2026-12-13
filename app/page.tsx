@@ -80,21 +80,20 @@ export default function Home() {
         </header>
         <section id="about">
           <h2>About</h2>
+          <p className="intro">
+            I’m a <strong>full-stack developer</strong> studying computer
+            science at Sathyabama in Chennai.
+          </p>
           <ul>
             <li>
-              I’m a computer science undergraduate at Sathyabama in Chennai. I
-              enjoy figuring out how things work, from the interface you see to
-              the API behind it.
+              I like building tools for everyday problems, from finding answers
+              in PDFs with <strong>LucidDocs</strong> to reporting damaged roads
+              with <strong>RoadWatch</strong>.
             </li>
             <li>
-              I build full-stack apps with React, Next.js and Node.js, using
-              MongoDB or PostgreSQL for storage. My projects range from a video
-              platform to an online bookstore.
-            </li>
-            <li>
-              I’m exploring generative AI through LucidDocs, where you can ask
-              questions about PDFs. I also contribute to open source and
-              practice data structures and algorithms.
+              Most days I work with <strong>React, Next.js and Node.js</strong>.
+              Lately, I’ve been exploring how AI can help people search long
+              documents.
             </li>
           </ul>
         </section>

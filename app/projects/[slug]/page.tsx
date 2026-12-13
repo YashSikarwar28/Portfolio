@@ -1,13 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import {
-  getAllProjectSlugs,
-  getProjectBySlug,
-  getProjectUrl,
-  projects,
-} from "@/lib/project-data";
+import { getAllProjectSlugs, getProjectBySlug } from "@/lib/project-data";
 import { ProjectLinks } from "@/app/components/ProjectGrid";
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -16,12 +9,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
     <>
-      <Link className="return-link" href="/projects">
-        <ArrowLeft /> All projects
-      </Link>
       <header className="case-head">
         <h1>{project.title}</h1>
         <p>{project.description}</p>
@@ -71,9 +60,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ))}
         </ul>
       </section>
-      <Link className="next-project" href={getProjectUrl(next)}>
-        Next project · {next.title} <ArrowRight />
-      </Link>
     </>
   );
 }
