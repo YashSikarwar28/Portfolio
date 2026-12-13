@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import PageFrame from "./components/PageFrame";
 import "./portfolio.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: "variable",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,7 +80,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning style={{ overflowX: "hidden" }}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased`}
         style={{ overflowX: "hidden", maxWidth: "100vw" }}
       >
         <ThemeProvider

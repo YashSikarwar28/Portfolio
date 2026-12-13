@@ -1,3 +1,14 @@
+body {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+main :is(h1, h2) {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
 .folio {
   --paper: #fefefe;
   --ink: #191a1c;
@@ -66,9 +77,7 @@
   background: white;
 }
 .folio h1 {
-  font-weight: 700;
   font-size: 26px;
-  letter-spacing: -0.04em;
 }
 .folio .identity p,
 .folio .profile-link {
@@ -140,8 +149,7 @@ html:not(.dark) .folio button svg:first-child,
   justify-content: space-between;
   align-items: center;
   font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  gap: 12px;
   padding: 15px 0 0;
   margin-bottom: 20px;
 }
