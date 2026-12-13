@@ -1,14 +1,7 @@
 import Image from "next/image";
 import ProjectGrid from "./components/ProjectGrid";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Award,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
 import {
   SiLeetcode,
   SiJavascript,
@@ -72,9 +65,7 @@ export default function Home() {
           />
           <div>
             <h1>Yash Sikarwar</h1>
-            <p>
-              <MapPin /> Chennai, India
-            </p>
+            <p>Chennai, India</p>
           </div>
           <ThemeSwitch />
         </header>

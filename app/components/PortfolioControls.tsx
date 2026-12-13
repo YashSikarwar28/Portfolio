@@ -102,53 +102,8 @@ const clock = new Intl.DateTimeFormat("en-US", {
   hour: "2-digit",
   minute: "2-digit",
   second: "2-digit",
-  hourCycle: "h23",
+  hour12: true,
 });
-function ChennaiTime({ now }: { now?: Date }) {
-  const [hours, minutes, seconds] = now
-    ? clock.format(now).split(":").map(Number)
-    : [0, 0, 0];
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return (
-    <div className="local-time">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 40 40"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-      >
-        <circle cx="20" cy="20" r="18" strokeOpacity=".22" />
-        {[0, 90, 180, 270].map((angle) => (
-          <path
-            key={angle}
-            d="M20 5v2"
-            transform={"rotate(" + angle + " 20 20)"}
-          />
-        ))}
-        <path
-          d="M20 20V12"
-          strokeWidth="2.4"
-          transform={"rotate(" + (hours * 30 + minutes / 2) + " 20 20)"}
-        />
-        <path
-          d="M20 20V8"
-          strokeWidth="1.7"
-          transform={"rotate(" + minutes * 6 + " 20 20)"}
-        />
-        <circle cx="20" cy="20" r="2" fill="var(--accent)" stroke="none" />
-      </svg>
-      <div>
-        <span>Chennai · IST</span>
-        <time dateTime={now?.toISOString()}>
-          {now ? pad(hours % 12 || 12) + ":" + pad(minutes) : "--:--"}
-          <em>{now ? ":" + pad(seconds) : ":--"}</em>{" "}
-          {now ? (hours % 24 < 12 ? "AM" : "PM") : ""}
-        </time>
-      </div>
-    </div>
-  );
-}
 export function SiteFooter() {
   const [now, setNow] = useState<Date>();
   const [count, setCount] = useState<number>();
@@ -181,7 +136,9 @@ export function SiteFooter() {
             All rights reserved.
           </p>
         </div>
-        <ChennaiTime now={now} />
+        <time className="local-time" dateTime={now?.toISOString()}>
+          {now ? clock.format(now) : "--:--:--"} IST
+        </time>
       </div>
       <div className="pills">
         {count !== undefined && (

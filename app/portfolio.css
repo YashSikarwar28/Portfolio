@@ -522,31 +522,10 @@ html:not(.dark) .folio button svg:first-child,
   flex-wrap: wrap;
 }
 .folio .local-time {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.folio .local-time svg {
-  width: 38px;
-  height: 38px;
-}
-.folio .local-time span {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-}
-.folio .local-time time {
   font:
     500 14px/1.6 var(--font-geist-mono),
     monospace;
   font-variant-numeric: tabular-nums;
-}
-.folio .local-time em {
-  font-style: normal;
-  color: var(--muted);
 }
 .folio footer .pills:not(:empty) {
   margin-top: 18px;
@@ -555,8 +534,5 @@ html:not(.dark) .folio button svg:first-child,
   .folio .signoff {
     flex-direction: column;
     text-align: center;
-  }
-  .folio .local-time {
-    text-align: left;
   }
 }
