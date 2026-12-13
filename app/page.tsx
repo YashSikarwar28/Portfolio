@@ -1,393 +1,332 @@
-"use client";
-
-import { cn } from "@/lib/utils";
-import { homePageStyles, spotlightStyles } from "@/public/dummyStyles";
-import React, { useEffect, useRef } from "react";
-import { PointerHighlight } from "./components/ui/pointer-highlight";
-
-import dynamic from "next/dynamic";
-const GitHubCalendar = dynamic(
-  () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-32 w-full animate-pulse rounded-lg bg-zinc-800/50" />
-    ),
-  },
-);
-
+import Image from "next/image";
 import Link from "next/link";
-import { Code2, Github, Linkedin, Mail } from "lucide-react";
 import {
+  ArrowUpRight,
+  Award,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import {
+  SiLeetcode,
+  SiJavascript,
+  SiTypescript,
+  SiPython,
   SiReact,
   SiNextdotjs,
-  SiNodedotjs,
-  SiMongodb,
-  SiPostgresql,
-  SiPrisma,
-  SiLangchain,
-  SiTypescript,
   SiTailwindcss,
   SiRedux,
   SiBootstrap,
+  SiNodedotjs,
   SiExpress,
+  SiPrisma,
+  SiMongodb,
+  SiPostgresql,
   SiMysql,
-  SiStreamlit,
+  SiLangchain,
   SiLanggraph,
 } from "react-icons/si";
-import { SiJavascript } from "react-icons/si";
-import { SiPython } from "react-icons/si";
-
 import { FaJava } from "react-icons/fa";
-import { BsRobot } from "react-icons/bs";
 import { TbApi, TbBrain } from "react-icons/tb";
-import { useTheme } from "next-themes";
-import Image from "next/image";
+import { projects, getProjectUrl } from "@/lib/project-data";
+import { tools } from "@/lib/tools";
+import {
+  Index,
+  ThemeSwitch,
+  Activity,
+  SiteFooter,
+} from "./components/PortfolioControls";
 
-export default function HomePage(): React.ReactElement {
-  const videoref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoref.current) {
-      videoref.current.play().catch((e) => {
-        console.log("Autoplay prevented : ", e);
-      });
-    }
-  }, []);
-
-  const techStack = [
-    { name: "Java", icon: FaJava },
-    { name: "React", icon: SiReact },
-    { name: "Next.js", icon: SiNextdotjs },
-    { name: "Node.js", icon: SiNodedotjs },
-    { name: "MongoDB", icon: SiMongodb },
-    { name: "PostgreSQL", icon: SiPostgresql },
-    { name: "Prisma", icon: SiPrisma },
-    { name: "LangChain", icon: SiLangchain },
-    { name: "Gen AI", icon: BsRobot },
-  ];
-
-  const Skill = ({ icon, name }: { icon: React.ReactNode; name: string }) => (
-    <span
-      className="
-      inline-flex
-items-center
-gap-2
-rounded-xl
-border
-border-zinc-300
-dark:border-zinc-800
-bg-white
-dark:bg-zinc-900/70
-px-3
-py-1.5
-text-[13px]
-text-zinc-700
-dark:text-zinc-300
-shadow-sm
-dark:shadow-none
-hover:border-zinc-400
-dark:hover:border-zinc-700
-hover:bg-zinc-50
-dark:hover:bg-zinc-800/80
-transition-all
-    "
-    >
-      {icon}
-      {name}
-    </span>
-  );
-
-  const { resolvedTheme } = useTheme();
-
+const highlights: Record<string, string[]> = {
+  LucidDocs: ["Next.js", "LangChain", "Gemini"],
+  VidTube: ["React", "Tailwind CSS", "REST APIs"],
+  BookHeaven: ["React", "Node.js", "MongoDB"],
+  RoadWatch: ["Python", "Streamlit", "GeoPandas"],
+};
+const certificates: { name: string; url?: string }[] = [
+  { name: "Full-Stack Web Development" },
+  { name: "Data Structures and Algorithms" },
+  { name: "Cloud Computing Fundamentals" },
+  { name: "Introduction to Generative AI" },
+];
+const github = "https://github.com/YashSikarwar28";
+export default function Home() {
   return (
-    <>
-      {/* Grid — fixed to full viewport, always visible behind everything */}
-      <div
-        className={cn(
-          "pointer-events-none select-none hidden md:block fixed inset-0 -z-20 bg-grid",
-        )}
-      />
-
-      {/* Gradient overlay — fixed, decorative only */}
-      <div
-        className="
-    hidden md:block
-    fixed inset-0
-    bg-gradient-to-b
-    from-black/40
-    via-transparent
-    to-black/60
-    pointer-events-none
-    -z-10
-  "
-      />
-
-      {/* Spotlight */}
-      {/* <Spotlight className={spotlightStyles.position} fill="blue" /> */}
-
-      {/* Page content */}
-      <div
-        className={cn(
-          homePageStyles.container,
-          "overflow-x-hidden pb-8 md:pb-24",
-        )}
-      >
-        <section className={cn(homePageStyles.heroSection, "relative z-10")}>
-          <div className="relative">
-            <div className="flex items-center gap-4 mb-4">
-              <Image
-                src="/profile.png"
-                alt="Yash Sikarwar"
-                width={85}
-                height={85}
-                className="rounded-full border border-zinc-200 dark:border-zinc-700 object-cover"
-              />
-
-              <div>
-                <h1 className="text-[34px] md:text-[35px] font-bold text-zinc-900 dark:text-zinc-100">
-                  Yash Sikarwar
-                </h1>
-
-                <h2 className=" md:text-[18px] font-medium text-zinc-700 dark:text-zinc-300">
-                  Full Stack{" "}
-                  <span className={homePageStyles.spanInline}>
-                    <PointerHighlight>Developer</PointerHighlight>
-                  </span>
-                </h2>
-              </div>
-            </div>
-            {/* <h1 className={homePageStyles.h1}>
-              {"Hey, I'm "}
-              <span className={homePageStyles.spanWithMargin}>Yash</span>
-            </h1> */}
-
-            {/* <h2 className={homePageStyles.h2}>
-              Full Stack{" "}
-              <span className={homePageStyles.spanInline}>
-                <PointerHighlight>Developer</PointerHighlight>
-              </span>
-            </h2> */}
-
-            {/* <div className="mb-6">
-              <div className={homePageStyles.calloutCard.wrapper}>
-                <div className={homePageStyles.calloutCard.innerContainer}>
-                  <div className={homePageStyles.calloutCard.textContainer}>
-                    <svg
-                      className={homePageStyles.calloutCard.icon}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M12 19V5M5 12l7-7 7 7"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <div className={homePageStyles.calloutCard.text}>
-                      Connect with me on X
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Follow on X"
-                    className={homePageStyles.calloutCard.button}
-                  >
-                    Follow
-                  </button>
+    <div className="folio">
+      <div className="meadow">
+        <Image
+          src="/meadow.webp"
+          alt=""
+          width={1600}
+          height={533}
+          priority
+          unoptimized
+        />
+      </div>
+      <div className="column">
+        <Index />
+        <header className="identity">
+          <Image
+            src="/portrait.webp"
+            alt=""
+            width={78}
+            height={78}
+            unoptimized
+            priority
+          />
+          <div>
+            <h1>Yash Sikarwar</h1>
+            <p>
+              <MapPin /> Chennai, India
+            </p>
+          </div>
+          <ThemeSwitch />
+        </header>
+        <section id="about">
+          <h2>About</h2>
+          <ul>
+            <li>
+              I’m a computer science undergraduate and full-stack developer.
+            </li>
+            <li>
+              I build web apps with React, Next.js, Node.js, MongoDB and
+              PostgreSQL.
+            </li>
+            <li>
+              I’m exploring generative AI and contributing to open source.
+            </li>
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <div className="pills contacts">
+            <a href={github}>
+              <Github />
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/yash-sikarwar-sist/">
+              <Linkedin />
+              LinkedIn
+            </a>
+            <a href="mailto:yashsikarwar028@gmail.com">
+              <Mail />
+              Email
+            </a>
+            <a href="https://leetcode.com/u/Yash-Sikarwar/">
+              <SiLeetcode />
+              LeetCode
+            </a>
+          </div>
+        </section>
+        <section id="projects">
+          <h2>
+            Projects
+            <Link href="/projects">
+              {String(projects.length).padStart(2, "0")} projects
+            </Link>
+          </h2>
+          <div className="work-grid">
+            {projects.map((p) => (
+              <article key={p.id}>
+                <Link href={getProjectUrl(p)}>
+                  <Image
+                    src={p.image}
+                    width={615}
+                    height={300}
+                    sizes="(max-width: 640px) 95vw, 305px"
+                    alt=""
+                  />
+                  <h3>{p.title}</h3>
+                </Link>
+                <p>{p.description}</p>
+                <div className="tags">
+                  {(highlights[p.title] ?? p.techStack.slice(0, 3)).map(
+                    (tag) => (
+                      <span key={tag}>{tag}</span>
+                    ),
+                  )}
                 </div>
-              </div>
-            </div> */}
-
-            {/* social links */}
-
-            <div className="mb-8">
-              <div className="flex gap-3">
-                <a
-                  href="https://github.com/YashSikarwar28"
-                  title="GitHub"
-                  target="_blank"
-                  className="p-3 rounded-full border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-900/50 transition-all"
-                >
-                  <Github size={18} />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/yash-sikarwar-sist/"
-                  target="_blank"
-                  title="LinkedIn"
-                  className="p-3 rounded-full border border-zinc-800 hover:border-blue-600 hover:bg-zinc-900/50 transition-all"
-                >
-                  <Linkedin size={18} />
-                </a>
-
-                <a
-                  href="mailto:yashsikarwar028@gmail.com"
-                  title="Email"
-                  target="_blank"
-                  className="p-3 rounded-full border border-zinc-800 hover:border-red-600 hover:bg-zinc-900/50 transition-all"
-                >
-                  <Mail size={18} />
-                </a>
-
-                <a
-                  href="https://leetcode.com/u/Yash-Sikarwar/"
-                  target="_blank"
-                  title="LeetCode"
-                  className="p-3 rounded-full border border-zinc-800 hover:border-orange-800 hover:bg-zinc-900/50 transition-all"
-                >
-                  <Code2 size={18} />
-                </a>
-              </div>
+                <div className="pills">
+                  {p.links.github && (
+                    <a
+                      aria-label={p.title + " GitHub"}
+                      href={p.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Github />
+                      GitHub
+                    </a>
+                  )}
+                  {p.links.visit && (
+                    <a
+                      aria-label={p.title + " Live"}
+                      href={p.links.visit}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ArrowUpRight />
+                      Live
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="github">
+          <h2>
+            GitHub Activity<a href={github}>@YashSikarwar28</a>
+          </h2>
+          <Activity />
+          <a className="profile-link" href={github}>
+            View GitHub profile <ArrowUpRight />
+          </a>
+        </section>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div className="skill-group">
+            <h3>Languages</h3>
+            <div className="pills">
+              <span>
+                <FaJava />
+                Java
+              </span>
+              <span>
+                <SiJavascript />
+                JavaScript
+              </span>
+              <span>
+                <SiTypescript />
+                TypeScript
+              </span>
+              <span>
+                <SiPython />
+                Python
+              </span>
             </div>
-
-            <p className={`${homePageStyles.paragraph} text-left`}>
-              I build full-stack applications using{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100 hover:text-blue-400 transition-colors">
+          </div>
+          <div className="skill-group">
+            <h3>Frontend</h3>
+            <div className="pills">
+              <span>
+                <SiReact />
                 React
               </span>
-              ,{" "}
-              <span className="font-medium dark:text-zinc-100 text-zinc-900 hover:text-gray-600 transition-colors">
+              <span>
+                <SiNextdotjs />
                 Next.js
               </span>
-              ,{" "}
-              <span className="font-medium dark:text-zinc-100 text-zinc-900 hover:text-green-300 transition-colors">
+              <span>
+                <SiTailwindcss />
+                Tailwind CSS
+              </span>
+              <span>
+                <SiRedux />
+                Redux
+              </span>
+              <span>
+                <SiBootstrap />
+                Bootstrap
+              </span>
+            </div>
+          </div>
+          <div className="skill-group">
+            <h3>Backend</h3>
+            <div className="pills">
+              <span>
+                <SiNodedotjs />
                 Node.js
               </span>
-              ,{" "}
-              <span className="font-medium dark:text-zinc-100 text-zinc-900 hover:text-emerald-600 transition-colors">
+              <span>
+                <SiExpress />
+                Express.js
+              </span>
+              <span>
+                <TbApi />
+                REST APIs
+              </span>
+              <span>
+                <SiPrisma />
+                Prisma
+              </span>
+            </div>
+          </div>
+          <div className="skill-group">
+            <h3>Databases</h3>
+            <div className="pills">
+              <span>
+                <SiMongodb />
                 MongoDB
               </span>
-              , and{" "}
-              <span className="font-medium dark:text-zinc-100 text-zinc-900 hover:text-sky-400 transition-colors">
+              <span>
+                <SiPostgresql />
                 PostgreSQL
               </span>
-              . Currently exploring{" "}
-              <span className="text-zinc-900 font-medium dark:text-zinc-100 hover:text-red-400 transition-colors">
-                Generative AI
+              <span>
+                <SiMysql />
+                MySQL
               </span>
-              , contributing to open source, and building projects that solve
-              real-world problems.
-            </p>
-
-            {/* GitHub Graph */}
-
-            <div className="mt-8">
-              <h3 className="mb-4 text-sm uppercase tracking-wider text-zinc-800 font-semibold dark:text-zinc-500">
-                GitHub Contributions
-              </h3>
-
-              <div
-                className="overflow-x-auto no-scrollbar
-rounded-2xl
-border border-zinc-200
-dark:border-zinc-800/60
-bg-white
-dark:bg-zinc-900/30
-shadow-sm
-dark:shadow-none
-backdrop-blur-sm
-p-5"
-              >
-                <GitHubCalendar
-                  username="YashSikarwar28"
-                  colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
-                  blockSize={9}
-                  blockMargin={3}
-                  fontSize={12}
-                  theme={{
-                    light: [
-                      "#ebedf0",
-                      "#9be9a8",
-                      "#40c463",
-                      "#30a14e",
-                      "#216e39",
-                    ],
-                    dark: [
-                      "#18181b",
-                      "#27272a",
-                      "#3f3f46",
-                      "#52525b",
-                      "#71717a",
-                    ],
-                  }}
-                />
-              </div>
             </div>
-
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-zinc-100 mt-8 mb-4">
-              Tech Stack
-            </h2>
-
-            <p className="text-zinc-600 dark:text-zinc-400 mb-10">
-              This list grows faster than my GitHub stars — and I kinda like
-              that.
-            </p>
-            <div className="mt-2">
-              <p className="mb-4 text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-500">
-                {"< Languages />"}
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                <Skill icon={<FaJava />} name="Java" />
-                <Skill icon={<SiJavascript />} name="JavaScript" />
-                <Skill icon={<SiTypescript />} name="TypeScript" />
-                <Skill icon={<SiPython />} name="Python" />
-              </div>
-            </div>
-            <div className="mt-4">
-              <p className="mb-4 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-500">
-                {"< Frontend />"}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                <Skill icon={<SiReact />} name="React" />
-                <Skill icon={<SiNextdotjs />} name="Next.js" />
-                <Skill icon={<SiTailwindcss />} name="Tailwind CSS" />
-                <Skill icon={<SiRedux />} name="Redux" />
-                <Skill icon={<SiBootstrap />} name="Bootstrap" />
-              </div>
-            </div>
-            <div className="mt-4">
-              <p className="mb-4 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-500">
-                {"< Backend />"}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                <Skill icon={<SiNodedotjs />} name="Node.js" />
-                <Skill icon={<SiExpress />} name="Express.js" />
-                <Skill icon={<TbApi />} name="REST APIs" />
-                <Skill icon={<SiPrisma />} name="Prisma" />
-              </div>
-            </div>
-            <div className="mt-4">
-              <p className="mb-4 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-500">
-                {"< Database />"}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                <Skill icon={<SiMongodb />} name="MongoDB" />
-                <Skill icon={<SiPostgresql />} name="PostgreSQL" />
-                <Skill icon={<SiMysql />} name="MySQL" />
-              </div>
-            </div>
-            <div className="mt-4">
-              <p className="mb-4 text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-500">
-                {"< In Progress />"}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                <Skill icon={<SiLangchain />} name="LangChain" />
-                <Skill icon={<TbBrain />} name="Gen AI" />
-                <Skill icon={<SiLanggraph />} name="LangGraph" />
-              </div>
+          </div>
+          <div className="skill-group">
+            <h3>In progress</h3>
+            <div className="pills">
+              <span>
+                <SiLangchain />
+                LangChain
+              </span>
+              <span>
+                <TbBrain />
+                Gen AI
+              </span>
+              <span>
+                <SiLanggraph />
+                LangGraph
+              </span>
             </div>
           </div>
         </section>
+        <section id="education">
+          <h2>Education</h2>
+          <div className="college">
+            <h3>Sathyabama Institute of Science and Technology</h3>
+            <span>2024 – 2028</span>
+            <p>B.E. Computer Science · Chennai, India</p>
+            <strong>CGPA 8.66</strong>
+          </div>
+        </section>
+        <section id="certifications">
+          <h2>
+            Certifications
+            {certificates.some((c) => !c.url) && <small>Sample entries</small>}
+          </h2>
+          {certificates.map((c) => (
+            <div className="credential" key={c.name}>
+              <Award />
+              {c.url ? <a href={c.url}>{c.name} ↗</a> : c.name}
+            </div>
+          ))}
+        </section>
+        <section id="tools">
+          <h2>Tools</h2>
+          <div className="pills tool-list">
+            {tools.map((t) => (
+              <a
+                href={t.href}
+                key={t.name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image alt="" src={t.icon} width={17} height={17} />
+                {t.name}
+              </a>
+            ))}
+          </div>
+        </section>
+        <SiteFooter />
       </div>
-    </>
+    </div>
   );
 }

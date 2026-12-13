@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/sidebar";
-import Footer from "./components/footer";
+import PageFrame from "./components/PageFrame";
+import "./portfolio.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
@@ -78,15 +78,11 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
-          <Sidebar />
-          <div className="pt-15 md:pt-8 pb-15 md:pb-0 w-full overflow-x-hidden">
-            <main className="min-h-screen w-full">{children}</main>
-            <Footer />
-          </div>
+          <PageFrame>{children}</PageFrame>
           <Analytics />
           <SpeedInsights />
         </ThemeProvider>
