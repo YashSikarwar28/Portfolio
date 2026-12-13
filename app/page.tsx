@@ -71,20 +71,18 @@ export default function Home() {
         </header>
         <section id="about">
           <h2>About</h2>
-          <p className="intro">
-            I’m a <strong>full-stack developer</strong> studying computer
-            science at Sathyabama in Chennai.
-          </p>
           <ul>
             <li>
-              I like building tools for everyday problems, from finding answers
-              in PDFs with <strong>LucidDocs</strong> to reporting damaged roads
-              with <strong>RoadWatch</strong>.
+              I build fast web applications, reliable backends, and practical
+              AI-powered tools.
             </li>
             <li>
-              Most days I work with <strong>React, Next.js and Node.js</strong>.
-              Lately, I’ve been exploring how AI can help people search long
-              documents.
+              I’ve built and deployed full-stack applications from scratch,
+              handling authentication, database design, and OCR/AI pipelines.
+            </li>
+            <li>
+              Beyond my projects, I contribute to open source, practice DSA in
+              Java, and build tools that solve everyday problems.
             </li>
           </ul>
         </section>
@@ -237,7 +235,7 @@ export default function Home() {
             <h3>Sathyabama Institute of Science and Technology</h3>
             <span>2024 – 2028</span>
             <p>B.E. Computer Science · Chennai, India</p>
-            <strong>CGPA 8.66</strong>
+            <span className="text-right font-normal">CGPA 8.66</span>
           </div>
         </section>
         <section id="certifications">
