@@ -95,8 +95,8 @@ main :is(h1, h2) {
   border-radius: 9px;
   background: var(--tile);
 }
-html:not(.dark) .folio .identity button svg:first-child,
-.dark .folio .identity button svg:last-child {
+html:not(.dark) .folio button svg:first-child,
+.dark .folio button svg:last-child {
   display: none;
 }
 .folio .page-index {
@@ -512,6 +512,11 @@ html:not(.dark) .folio .identity button svg:first-child,
   }
 }
 
+.folio #about .intro {
+  margin-bottom: 12px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
 .folio #about strong {
   color: var(--ink);
   font-weight: 600;
@@ -538,85 +543,4 @@ html:not(.dark) .folio .identity button svg:first-child,
     flex-direction: column;
     text-align: center;
   }
-}
-.dark .folio .identity img {
-  background: var(--tile);
-  border-color: #52545b;
-  filter: brightness(0.78) contrast(1.1);
-}
-.folio .activity {
-  --empty: #ebedf0;
-  --one: #abe8ba;
-  --two: #60ce80;
-  --three: #31a956;
-  --four: #187739;
-}
-.dark .folio .activity {
-  --empty: #26292e;
-  --one: #104b2a;
-  --two: #14763a;
-  --three: #24a44c;
-  --four: #45d16a;
-}
-.activity-bar,
-.activity-summary,
-.scale {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-}
-.folio .activity-bar button {
-  margin: 0;
-}
-.folio .activity-bar button:disabled {
-  opacity: 0.32;
-  cursor: default;
-}
-.activity-bar {
-  font-size: clamp(11px, 3.1vw, 13px);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.activity-rail {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  margin: 14px 0;
-  overscroll-behavior-x: contain;
-}
-.activity-grid {
-  flex: 0 0 100%;
-  min-width: 0;
-  display: grid;
-  grid-template-rows: repeat(7, clamp(10px, 3vw, 18px));
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: clamp(3px, 0.6vw, 5px);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-.activity [data-level] {
-  border-radius: 3px;
-  background: var(--empty);
-}
-.activity [data-level="1"] {
-  background: var(--one);
-}
-.activity [data-level="2"] {
-  background: var(--two);
-}
-.activity [data-level="3"] {
-  background: var(--three);
-}
-.activity [data-level="4"] {
-  background: var(--four);
-}
-.activity-summary {
-  font-size: 12px;
-}
-.scale i {
-  width: 10px;
-  height: 10px;
 }

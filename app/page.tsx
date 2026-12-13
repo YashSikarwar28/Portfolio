@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ProjectGrid from "./components/ProjectGrid";
-import Activity from "./components/Activity";
+import { Activity } from "./components/PortfolioControls";
 import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
 import {
   SiLeetcode,
@@ -224,7 +224,6 @@ export default function Home() {
             <h3>Sathyabama Institute of Science and Technology</h3>
             <span>2024 – 2028</span>
             <p>B.E. Computer Science · Chennai, India</p>
-            <span className="text-right font-normal">CGPA 8.66</span>
           </div>
         </section>
         <section id="certifications">
