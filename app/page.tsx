@@ -32,25 +32,25 @@ const certificates = [
   {
     issuer: "Oracle",
     name: "Agentic AI Certified Foundations Associate",
-    domain: "oracle.com",
+    logo: "oracle",
     url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=45AF90D4BFCB0E31D279F67CA66C1D5B438A10DBC13DA32C08F3E810424070D6",
   },
   {
     issuer: "McKinsey.org",
     name: "McKinsey.org Forward Program",
-    domain: "mckinsey.com",
+    logo: "/issuers/mckinsey.svg",
     url: "https://www.credly.com/badges/176e09ed-93b4-4c10-84c9-514ccd4d679d/public_url",
   },
   {
     issuer: "Anthropic",
     name: "Introduction to agent skills",
-    domain: null,
+    logo: null,
     url: "https://verify.skilljar.com/c/7gnetb8aqk3c",
   },
   {
     issuer: "IBM SkillsBuild",
     name: "Retrieval-Augmented Generation for Enhanced AI Outputs",
-    domain: "ibm.com",
+    logo: "/issuers/ibm.svg",
     url: "https://www.credly.com/badges/a738cd12-7591-41f7-9478-ff15652e77a9/public_url",
   },
 ];
@@ -258,17 +258,18 @@ export default function Home() {
               rel="noopener noreferrer"
             >
               <span className="issuer-logo" aria-hidden="true">
-                {c.domain === "oracle.com" ? (
+                {c.logo === "oracle" ? (
                   <svg viewBox="0 0 40 40" aria-hidden="true">
                     <rect x="3" y="10" width="34" height="20" rx="10"
                       fill="none" stroke="#C74634" strokeWidth="5" />
                   </svg>
-                ) : c.domain ? (
+                ) : c.logo ? (
                   <Image
-                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                    src={c.logo}
                     alt=""
-                    width={24}
-                    height={24}
+                    width={28}
+                    height={28}
+                    style={{ objectFit: "contain" }}
                     unoptimized
                   />
                 ) : (
