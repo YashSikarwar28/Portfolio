@@ -2,12 +2,6 @@
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Eye } from "lucide-react";
-import dynamic from "next/dynamic";
-
-const Calendar = dynamic(
-  () => import("react-github-calendar").then((m) => m.GitHubCalendar),
-  { ssr: false, loading: () => <p>Loading activity…</p> },
-);
 const sections = [
   "About",
   "Contact",
@@ -70,31 +64,6 @@ export function ThemeSwitch() {
       <Sun />
       <Moon />
     </button>
-  );
-}
-export function Activity() {
-  const [pitch, setPitch] = useState(11.8);
-  useEffect(() => {
-    const resize = () =>
-      setPitch(Math.min(11.8, (window.innerWidth - 42) / 53));
-    resize();
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
-  }, []);
-  const gap = pitch < 9 ? 1.5 : 2.5;
-  const { resolvedTheme } = useTheme();
-  return (
-    <div className="activity">
-      <Calendar
-        username="YashSikarwar28"
-        blockSize={pitch - gap}
-        blockMargin={gap}
-        fontSize={pitch < 8 ? 10 : 12}
-        showColorLegend={pitch >= 7}
-        colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
-        errorMessage="Activity is temporarily unavailable. Check GitHub for the latest contributions."
-      />
-    </div>
   );
 }
 const clock = new Intl.DateTimeFormat("en-US", {

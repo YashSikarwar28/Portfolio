@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ProjectGrid from "./components/ProjectGrid";
-import Link from "next/link";
+import Activity from "./components/Activity";
 import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
 import {
   SiLeetcode,
@@ -23,14 +23,9 @@ import {
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { TbApi, TbBrain } from "react-icons/tb";
-import { projects } from "@/lib/project-data";
+
 import { tools } from "@/lib/tools";
-import {
-  Index,
-  ThemeSwitch,
-  Activity,
-  SiteFooter,
-} from "./components/PortfolioControls";
+import { Index, ThemeSwitch, SiteFooter } from "./components/PortfolioControls";
 
 const certificates: { name: string; url?: string }[] = [
   { name: "Full-Stack Web Development" },
@@ -69,12 +64,11 @@ export default function Home() {
           </div>
           <ThemeSwitch />
         </header>
-        <section id="about">
-          <h2>About</h2>
+        <section id="about" aria-label="About">
           <ul>
             <li>
-              I build fast web applications, reliable backends, and practical
-              AI-powered tools.
+              <strong>Hey, I’m Yash.</strong> I build fast web applications,
+              reliable backends, and practical AI-powered tools.
             </li>
             <li>
               I’ve built and deployed full-stack applications from scratch,
@@ -108,12 +102,7 @@ export default function Home() {
           </div>
         </section>
         <section id="projects">
-          <h2>
-            Projects
-            <Link href="/projects">
-              {String(projects.length).padStart(2, "0")} projects
-            </Link>
-          </h2>
+          <h2>Projects</h2>
           <ProjectGrid />
         </section>
         <section id="github">
