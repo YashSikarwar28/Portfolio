@@ -1,8 +1,9 @@
 import Image from "next/image";
 import ProjectGrid from "./components/ProjectGrid";
 import { Activity } from "./components/PortfolioControls";
-import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import {
+  SiAnthropic,
   SiLeetcode,
   SiJavascript,
   SiTypescript,
@@ -27,11 +28,25 @@ import { TbApi, TbBrain } from "react-icons/tb";
 import { tools } from "@/lib/tools";
 import { Index, ThemeSwitch, SiteFooter } from "./components/PortfolioControls";
 
-const certificates: { name: string; url?: string }[] = [
-  { name: "Full-Stack Web Development" },
-  { name: "Data Structures and Algorithms" },
-  { name: "Cloud Computing Fundamentals" },
-  { name: "Introduction to Generative AI" },
+const certificates = [
+  {
+    issuer: "McKinsey.org",
+    name: "McKinsey.org Forward Program",
+    domain: "mckinsey.com",
+    url: "https://www.credly.com/badges/176e09ed-93b4-4c10-84c9-514ccd4d679d/public_url",
+  },
+  {
+    issuer: "Anthropic",
+    name: "Introduction to agent skills",
+    domain: null,
+    url: "https://verify.skilljar.com/c/7gnetb8aqk3c",
+  },
+  {
+    issuer: "IBM SkillsBuild",
+    name: "Retrieval-Augmented Generation for Enhanced AI Outputs",
+    domain: "ibm.com",
+    url: "https://www.credly.com/badges/a738cd12-7591-41f7-9478-ff15652e77a9/public_url",
+  },
 ];
 const github = "https://github.com/YashSikarwar28";
 export default function Home() {
@@ -227,15 +242,34 @@ export default function Home() {
           </div>
         </section>
         <section id="certifications">
-          <h2>
-            Certifications
-            {certificates.some((c) => !c.url) && <small>Sample entries</small>}
-          </h2>
+          <h2>Certifications</h2>
           {certificates.map((c) => (
-            <div className="credential" key={c.name}>
-              <Award />
-              {c.url ? <a href={c.url}>{c.name} ↗</a> : c.name}
-            </div>
+            <a
+              className="credential"
+              key={c.url}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="issuer-logo" aria-hidden="true">
+                {c.domain ? (
+                  <Image
+                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                    alt=""
+                    width={24}
+                    height={24}
+                    unoptimized
+                  />
+                ) : (
+                  <SiAnthropic />
+                )}
+              </span>
+              <span>
+                {c.name}
+                <small>{c.issuer}</small>
+              </span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
           ))}
         </section>
         <section id="tools">

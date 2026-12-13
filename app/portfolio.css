@@ -295,8 +295,33 @@ html:not(.dark) .folio button svg:first-child,
 .folio .credential + .credential {
   border-top: 1px dotted var(--rule);
 }
-.folio .credential svg {
+.folio .credential > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.folio .credential:hover > svg {
   color: var(--accent);
+}
+.folio .credential small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.folio .issuer-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: white;
+  color: #181818;
+  border: 1px solid var(--line);
+}
+.folio .issuer-logo svg {
+  width: 22px;
+  height: 22px;
 }
 .folio .tool-list img {
   width: 17px;
