@@ -61,6 +61,7 @@ export default function Home() {
       <div className="meadow">
         <Image
           src="/meadow.webp"
+          draggable={false}
           alt=""
           width={1600}
           height={533}
@@ -73,6 +74,7 @@ export default function Home() {
         <header className="identity">
           <Image
             src="/portrait.webp"
+            draggable={false}
             alt=""
             width={78}
             height={78}

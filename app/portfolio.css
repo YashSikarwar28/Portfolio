@@ -45,6 +45,15 @@ main :is(h1, h2) {
     linear-gradient(transparent, #000 18% 74%, transparent);
   mask-composite: intersect;
 }
+/* Keep native image gestures off the two decorative header images. */
+.folio .meadow img,
+.folio .identity img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
 .folio .meadow img {
   width: 100%;
   height: 100%;
