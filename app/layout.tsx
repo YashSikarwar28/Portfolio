@@ -10,7 +10,16 @@ import { ThemeProvider } from "next-themes";
 const newsreader = localFont({src:"./news.woff2",variable:"--font-newsreader",weight:"100 900"});
 const geistSans = localFont({src:"./geist.woff2",variable:"--font-geist-sans",weight:"100 900"});
 const geistMono = localFont({src:"./mono.woff2",variable:"--font-geist-mono",weight:"100 900"});
+const socialImage = {
+  url: "https://yash-sikarwar.vercel.app/og-meadow.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Yash Sikarwar — Full Stack Developer & AI Builder. A vintage computer in a moonless meadow.",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yash-sikarwar.vercel.app"),
   title: "Yash Sikarwar — Full Stack Developer & AI Builder",
   description:
     "Portfolio of Yash Sikarwar, Full Stack Developer and AI Practitioner. Building products with React, Next.js, Node.js and AI.",
@@ -38,14 +47,7 @@ export const metadata: Metadata = {
       "Full Stack Developer and AI Practitioner building real products.",
     url: "https://yash-sikarwar.vercel.app/",
     siteName: "Yash Sikarwar Portfolio",
-    images: [
-      {
-        url: "https://yash-sikarwar.vercel.app/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        alt: "Yash Sikarwar Portfolio",
-      },
-    ],
+    images: [socialImage],
     type: "website",
   },
   twitter: {
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
     title: "Yash Sikarwar — Full Stack Developer & AI Builder",
     description:
       "Full Stack Developer and AI Practitioner building real products.",
-    images: ["https://yash-sikarwar.vercel.app/og-image-v2.png"],
+    images: [socialImage],
     creator: "@YashzzTwt",
   },
 };
