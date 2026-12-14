@@ -412,10 +412,6 @@ html:not(.dark) .theme-thumb svg:last-child,
   color: var(--muted);
   margin: 4px 0 0;
 }
-.folio .column > footer .pills {
-  justify-content: center;
-  font-variant-numeric: tabular-nums;
-}
 .folio .column > footer:after {
   content: "";
   display: block;
@@ -632,18 +628,9 @@ html:not(.dark) .theme-thumb svg:last-child,
     monospace;
   font-variant-numeric: tabular-nums;
 }
-.folio footer .pills:not(:empty) {
-  margin-top: 18px;
-}
 @media (max-width: 560px) {
   .folio .signoff {
     flex-direction: column;
     text-align: center;
   }
-}
-
-.folio footer .pills .visitor-count {
-  color: var(--muted);
-  font-size: 12px;
-  border-radius: 999px;
 }

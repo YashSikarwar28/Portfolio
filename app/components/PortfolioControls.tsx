@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Eye } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const Calendar = dynamic(
@@ -134,21 +134,11 @@ const clock = new Intl.DateTimeFormat("en-US", {
 });
 export function SiteFooter() {
   const [now, setNow] = useState<Date>();
-  const [count, setCount] = useState<number>();
   useEffect(() => {
     const tick = () => setNow(new Date());
     tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, []);
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_VISITOR_COUNTER !== "enabled") return;
-    fetch("/api/visitors", { method: "POST" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Number.isSafeInteger(data?.count)) setCount(data.count);
-      })
-      .catch(() => {});
   }, []);
   return (
     <footer>
@@ -167,19 +157,6 @@ export function SiteFooter() {
         <time className="local-time" dateTime={now?.toISOString()}>
           {now ? clock.format(now) : "--:--:--"} IST
         </time>
-      </div>
-      <div className="pills">
-        {count === undefined ? (
-          <span className="visitor-count">
-            <Eye aria-hidden="true" />
-            13 visitors · 13 Nov – 14 Dec 2026
-          </span>
-        ) : (
-          <span>
-            <Eye />
-            {count.toLocaleString("en-US")} visitors
-          </span>
-        )}
       </div>
     </footer>
   );
