@@ -641,3 +641,9 @@ html:not(.dark) .theme-thumb svg:last-child,
     text-align: center;
   }
 }
+
+.folio footer .pills .visitor-count {
+  color: var(--muted);
+  font-size: 12px;
+  border-radius: 999px;
+}

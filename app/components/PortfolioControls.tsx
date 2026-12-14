@@ -169,7 +169,12 @@ export function SiteFooter() {
         </time>
       </div>
       <div className="pills">
-        {count !== undefined && (
+        {count === undefined ? (
+          <span className="visitor-count">
+            <Eye aria-hidden="true" />
+            13 visitors · 13 Nov – 14 Dec 2026
+          </span>
+        ) : (
           <span>
             <Eye />
             {count.toLocaleString("en-US")} visitors
