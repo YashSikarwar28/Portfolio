@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { TypingAnimation } from "@/app/components/ui/typing-animation";
 import Link from "next/link";
-import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
+import { ThemeSwitch } from "./PortfolioControls";
 
 type IconProps = React.SVGAttributes<SVGSVGElement> & { className?: string };
 
@@ -58,15 +57,7 @@ const ToolsIcon = ({ className, ...props }: IconProps) => (
 
 export default function Sidebar(): React.ReactElement {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-
-  // Must be mounted before rendering theme toggle
-  // to avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -123,24 +114,6 @@ export default function Sidebar(): React.ReactElement {
     },
   ];
 
-  // Theme toggle button — reused in both desktop and mobile
-  const ThemeToggle = ({ className }: { className?: string }) => {
-    if (!mounted) return <div className="w-8 h-8" />;
-    return (
-      <button
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className={className}
-        aria-label="Toggle theme"
-      >
-        {theme === "dark" ? (
-          <Sun className={s.themeToggleIcon} />
-        ) : (
-          <Moon className={s.themeToggleIcon} />
-        )}
-      </button>
-    );
-  };
-
   return (
     <>
       {/* == DESKTOP navbar == */}
@@ -167,7 +140,7 @@ export default function Sidebar(): React.ReactElement {
 
           {/* Theme Toggle stays on right */}
           <div className="absolute right-0">
-            <ThemeToggle className={s.themeToggle} />
+            <ThemeSwitch />
           </div>
         </nav>
       </header>
@@ -271,7 +244,7 @@ export default function Sidebar(): React.ReactElement {
               </div>
               <div className={s.bottomNavDivider} />
               {/* Theme toggle — mobile bottom nav */}
-              <ThemeToggle className={s.bottomThemeToggle} />
+              <ThemeSwitch />
               <div className={s.bottomNavDivider} />
               <button
                 onClick={() => setIsMobileMenuOpen(true)}

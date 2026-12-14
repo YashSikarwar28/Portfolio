@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Eye } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -61,14 +62,41 @@ export function Index() {
 }
 export function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(next);
+      return;
+    }
+
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty("--theme-origin", `${x}px ${y}px`);
+    root.style.setProperty("--theme-radius", `${Math.ceil(radius)}px`);
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+    });
+  }
+
   return (
     <button
+      className="theme-switch"
       type="button"
-      aria-label="Toggle color theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      role="switch"
+      aria-label="Dark mode"
+      aria-checked={mounted && resolvedTheme === "dark"}
+      onClick={toggle}
     >
-      <Sun />
-      <Moon />
+      <span className="theme-thumb" aria-hidden="true">
+        <Sun />
+        <Moon />
+      </span>
     </button>
   );
 }
