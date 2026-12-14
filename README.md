@@ -1,137 +1,54 @@
-# Yash Sikarwar — Personal Portfolio
+# Yash Sikarwar — Portfolio
 
-A modern, responsive developer portfolio built with Next.js 15, Tailwind CSS v4, and TypeScript. Features dark/light mode, GitHub contribution graph, project showcase, and contact form.
+[Live portfolio](https://yash-sikarwar.vercel.app/) · [Projects](https://yash-sikarwar.vercel.app/projects)
 
-🌐 **Live Site:** [yash-sikarwar.vercel.app](https://yash-sikarwar.vercel.app)
+My personal site, built with Next.js 16, TypeScript and Tailwind CSS 4. It includes project pages, a GitHub activity calendar, light and dark themes, and a contact form.
 
----
+## Run locally
 
-## Tech Stack
+Install [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) with npm. Node.js 24 LTS is recommended. The minimum version is 20.9.0.
 
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4
-- **Animations:** Aceternity UI
-- **Contact Form:** EmailJS
-- **GitHub Graph:** react-github-calendar
-- **Theme:** next-themes (Dark / Light mode)
-- **Deployment:** Vercel
-
----
-
-## Features
-
-- ⚡ Fast and responsive design
-- 🌙 Dark and Light mode toggle
-- 📊 GitHub contribution graph
-- 💼 Projects showcase with live links
-- 📬 Working contact form via EmailJS
-- 📱 Mobile-friendly with bottom navigation
-- 🔍 SEO optimized with metadata, sitemap, and robots.txt
-
----
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed on your system:
-
-- [Node.js](https://nodejs.org/) (v18 or above)
-- [Git](https://git-scm.com/)
-
-### Clone the Repository
+To **use this as a template**, [fork the repository](https://github.com/YashSikarwar28/Portfolio/fork) first. Replace `YashSikarwar28` in the clone URL with your GitHub username. If you just want to preview the site, run the commands as written.
 
 ```bash
-git clone https://github.com/YashSikarwar28/your-repo-name.git
-cd your-repo-name
-```
-
-### Install Dependencies
-
-```bash
-npm install
-```
-
-### Set Up Environment Variables
-
-Create a `.env.local` file in the root of the project and add your EmailJS credentials:
-
-```env
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-> You can get these from [emailjs.com](https://www.emailjs.com) after creating a free account.
-
-### Run the Development Server
-
-```bash
+git clone https://github.com/YashSikarwar28/Portfolio.git
+cd Portfolio
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+Open [localhost:3000](http://localhost:3000). You can preview the site without an `.env.local` file. Set up your own email account before testing the contact form.
 
-## 📁 Project Structure
+## Make it yours
 
-```text
-my-portfolio/
-├── app/
-│   ├── components/        # Reusable components (Navbar, Footer, UI)
-│   ├── projects/          # Projects page
-│   ├── experience/        # Experience page
-│   ├── about/             # About page
-│   ├── contact/           # Contact page
-│   ├── tools/             # Tools page
-│   ├── layout.tsx         # Root layout with ThemeProvider
-│   ├── page.tsx           # Home page
-│   ├── sitemap.ts         # Auto-generated sitemap
-│   └── robots.ts          # Robots.txt
-├── lib/                   # Utility functions and project data
-├── public/
-│   ├── dummyStyles.ts     # Centralized style classes
-│   └── ...                # Images, favicon, og-image, etc.
-└── README.md
-```
+| What to change | Where to edit |
+| --- | --- |
+| Introduction, social links, experience and certifications | [app/page.tsx](app/page.tsx) |
+| Projects, descriptions, links and screenshots | [lib/project-data.ts](lib/project-data.ts) and [public/](public/) |
+| Profile photo and cover image | `public/portrait.webp` and `public/meadow.webp` |
+| GitHub calendar username and author credit | [PortfolioControls.tsx](app/components/PortfolioControls.tsx) |
+| Bio, tools and navigation | [About](app/about/page.tsx), [tools](lib/tools.ts), [sidebar](app/components/sidebar.tsx) and [footer](app/components/footer.tsx) |
+| Colours, typography and spacing | [portfolio.css](app/portfolio.css) and [globals.css](app/globals.css) |
+| Page title, social preview and site URLs | [layout.tsx](app/layout.tsx), [sitemap.ts](app/sitemap.ts) and [robots.ts](app/robots.ts) |
 
-## Customization
+Search the whole project for `Yash`, `YashSikarwar28` and `yash-sikarwar.vercel.app` to catch remaining references. Replace this README’s title and live links too.
 
-If you want to use this portfolio as a template for yourself:
+### Connect the contact form
 
-1. Update personal info in `app/page.tsx`
-2. Update project data in `lib/project-data.ts`
-3. Replace images in the `/public` folder
-4. Update metadata in `app/layout.tsx` with your name and links
-5. Update social links in `app/components/sidebar.tsx`
-6. Update sitemap URLs in `app/sitemap.ts`
+1. In [EmailJS](https://www.emailjs.com/), connect your email service and create a template that delivers to your inbox.
+2. Use `{{from_name}}`, `{{from_email}}`, `{{subject}}` and `{{message}}` in the template. Set Reply-To to `{{from_email}}`.
+3. In [app/contact/page.tsx](app/contact/page.tsx), replace `publicKey`, `serviceId` and `templateId` with your own values. The form reads these directly from the file. Only use the **public** key here.
+4. Open [localhost:3000/contact](http://localhost:3000/contact), send a test message and check your inbox.
 
----
+## Deploy to Vercel
 
-## Deployment
+1. Stop the development server with `Ctrl+C` and run `npm run build` to check the production build.
+2. Commit your changes and push them to your fork.
+3. [Import your repository into Vercel](https://vercel.com/new), keep the Next.js defaults and select **Deploy**.
+4. Update the site URLs listed above with your new domain and push again. Check the live project links and contact form.
 
-This project is deployed on [Vercel](https://vercel.com). To deploy your own version:
-
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com) and import your repository
-3. Add your environment variables in Vercel project settings
-4. Click Deploy
-
----
-
-## Connect with Me
-
-- 🌐 Portfolio: [yash-sikarwar.vercel.app](https://yash-sikarwar.vercel.app)
-- 💼 LinkedIn: [linkedin.com/in/yash-sikarwar-sist](https://www.linkedin.com/in/yash-sikarwar-sist)
-- 🐙 GitHub: [github.com/YashSikarwar28](https://github.com/YashSikarwar28)
-- 💻 LeetCode: [leetcode.com/u/Yash-Sikarwar](https://leetcode.com/u/Yash-Sikarwar/)
-
----
+The visitor counter is optional. To enable it, configure `NEXT_PUBLIC_VISITOR_COUNTER=enabled`, `KV_REST_API_URL` and `KV_REST_API_TOKEN` in Vercel and redeploy. Keep the token server-side.
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-⭐ If you found this helpful, consider giving it a star on GitHub!
+MIT
