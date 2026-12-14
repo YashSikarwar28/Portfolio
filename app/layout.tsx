@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import Sidebar from "./components/sidebar";
-import Footer from "./components/footer";
+import PageFrame from "./components/PageFrame";
+import "./portfolio.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+const newsreader = localFont({src:"./news.woff2",variable:"--font-newsreader",weight:"100 900"});
+const geistSans = localFont({src:"./geist.woff2",variable:"--font-geist-sans",weight:"100 900"});
+const geistMono = localFont({src:"./mono.woff2",variable:"--font-geist-mono",weight:"100 900"});
 export const metadata: Metadata = {
   title: "Yash Sikarwar — Full Stack Developer & AI Builder",
   description:
@@ -73,20 +66,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning style={{ overflowX: "hidden" }}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased`}
         style={{ overflowX: "hidden", maxWidth: "100vw" }}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
-          <Sidebar />
-          <div className="pt-15 md:pt-8 pb-15 md:pb-0 w-full overflow-x-hidden">
-            <main className="min-h-screen w-full">{children}</main>
-            <Footer />
-          </div>
+          <PageFrame>{children}</PageFrame>
           <Analytics />
           <SpeedInsights />
         </ThemeProvider>
